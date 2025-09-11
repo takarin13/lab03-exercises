@@ -10,6 +10,16 @@ def find_duplicates_nested_loop(l: list) -> list:
                 break
     return duplicates
 
+def find_duplicates_dict(l: list) ->list:
+    counts = {}
+    duplicates = []
+
+    for num in l:
+        counts[num] = counts.get(num,0) + 1
+        if counts[num] == 2:
+            duplicates.append(num)
+    return duplicates
+
 # In Python, if __name__ == "__main__" is a conditional check that determines whether 
 # a Python file is being run as the main program or imported as a module into another 
 # script.
